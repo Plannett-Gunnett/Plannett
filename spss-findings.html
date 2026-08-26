@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SPSS Findings | Siera Gunnett</title>
+    <meta
+      name="description"
+      content="A multiple regression study of GDP per capita and life expectancy across 179 countries, using IBM SPSS Statistics 29."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header page-header" aria-label="Primary navigation">
+      <a class="brand" href="index.html">Siera Gunnett</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="index.html#meaning">Meaning</a>
+        <a href="index.html#now">New York</a>
+        <a href="index.html#journey">Work</a>
+        <a href="index.html#ideas">Ideas</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="findings-hero" aria-labelledby="findings-title">
+        <p class="section-marker">Research / SPSS Model Breakdown</p>
+        <h1 id="findings-title">Economic development and life expectancy.</h1>
+        <p class="findings-lede">
+          A multiple regression study of 179 countries using IBM SPSS Statistics 29. The project asks
+          whether higher GDP per capita is associated with longer life expectancy, and whether that
+          relationship still holds after controlling for health spending, demographics, and nutrition.
+        </p>
+        <dl class="findings-facts">
+          <div>
+            <dt>Countries</dt>
+            <dd>179 <span>150 complete cases</span></dd>
+          </div>
+          <div>
+            <dt>Method</dt>
+            <dd>Multiple regression <span>IBM SPSS Statistics 29</span></dd>
+          </div>
+          <div>
+            <dt>Model fit</dt>
+            <dd>R&sup2; = .830 <span>F(4,145) = 177.4, p &lt; .001</span></dd>
+          </div>
+        </dl>
+        <p class="findings-back"><a href="index.html#now">Back to the portfolio</a></p>
+      </section>
+
+      <section class="findings-section section-pad" aria-labelledby="question-title">
+        <div class="findings-grid">
+          <div class="findings-copy">
+            <p class="source">01 / Research Question</p>
+            <h2 id="question-title">Does higher income go together with longer lives?</h2>
+            <p>
+              The dependent variable was life expectancy at birth in 2023. The main independent
+              variable was PPP-adjusted GDP per capita in 2023. The hypothesis was that countries
+              with higher GDP per capita would have higher life expectancy.
+            </p>
+          </div>
+          <figure class="findings-figure">
+            <img
+              src="assets/images/spss-gdp-scatter.png"
+              alt="SPSS scatterplot slide showing the relationship between GDP per capita and life expectancy across countries."
+              width="1500"
+              height="843"
+              loading="lazy"
+            >
+            <figcaption>
+              The relationship is strong but curved: gains in life expectancy flatten as income rises.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="findings-section alt section-pad" aria-labelledby="data-title">
+        <div class="findings-copy wide">
+          <p class="source">02 / Data and Variable Selection</p>
+          <h2 id="data-title">From 17 candidate variables to a four-variable model.</h2>
+          <p>
+            The dataset started with 179 countries and 17 candidate independent variables. SPSS
+            listwise deletion reduced the final model to 150 complete cases. Correlations showed
+            several variables moved with life expectancy, but the model kept four channels: income,
+            demographics, nutrition, and the health system.
+          </p>
+          <p>
+            Sanitation and urban population were removed because they overlapped strongly with
+            variables already in the model. PM2.5 was removed after it became non-significant in
+            regression.
+          </p>
+          <ul class="findings-list">
+            <li><strong>Income</strong> GDP per capita, PPP-adjusted</li>
+            <li><strong>Health system</strong> Government health spending</li>
+            <li><strong>Demographics</strong> Fertility rate</li>
+            <li><strong>Nutrition</strong> Undernourishment</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="findings-section section-pad" aria-labelledby="build-title">
+        <div class="findings-copy wide">
+          <p class="source">03 / Model Building</p>
+          <h2 id="build-title">Every block added explanatory power.</h2>
+          <p>
+            GDP alone explained 59% of the differences in life expectancy between countries. Adding
+            government health spending, fertility, and undernourishment each improved the model
+            significantly. Fertility added the largest extra piece after GDP.
+          </p>
+          <div class="stat-row">
+            <div class="stat">
+              <b>59%</b>
+              <span>GDP per capita alone</span>
+            </div>
+            <div class="stat">
+              <b>83%</b>
+              <span>Final four-variable model</span>
+            </div>
+            <div class="stat">
+              <b>+24 pts</b>
+              <span>Added by the controls</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="findings-section alt section-pad" aria-labelledby="coefficients-title">
+        <div class="findings-copy wide">
+          <p class="source">04 / Final Regression and Coefficients</p>
+          <h2 id="coefficients-title">GDP stayed positive and significant after controls.</h2>
+          <p>
+            The final regression produced R&sup2; = .830, F(4,145) = 177.4, p &lt; .001. The null
+            hypothesis was rejected: together, GDP per capita, government health spending, fertility,
+            and undernourishment explained a large share of cross-country differences in life
+            expectancy. In plain language:
+          </p>
+          <div class="table-scroll">
+            <table class="findings-table">
+              <caption class="visually-hidden">
+                Estimated association between each predictor and life expectancy in years
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Predictor</th>
+                  <th scope="col">Change in predictor</th>
+                  <th scope="col">Associated change in life expectancy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">GDP per capita</th>
+                  <td>+ $10,000</td>
+                  <td class="pos">about 0.9 years gained</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fertility rate</th>
+                  <td>+ 1 birth per woman</td>
+                  <td class="neg">about 2.8 years lost</td>
+                </tr>
+                <tr>
+                  <th scope="row">Government health spending</th>
+                  <td>+ 1 percentage point</td>
+                  <td class="pos">about 0.3 years gained</td>
+                </tr>
+                <tr>
+                  <th scope="row">Undernourishment</th>
+                  <td>+ 10 percentage points</td>
+                  <td class="neg">about 1.0 year lost</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="findings-section section-pad" aria-labelledby="diagnostics-title">
+        <div class="findings-copy wide">
+          <p class="source">05 / Diagnostics</p>
+          <h2 id="diagnostics-title">The model checks were acceptable.</h2>
+          <p>
+            VIF values were below 3, tolerance was acceptable, Durbin-Watson was close to 2, and
+            residual diagnostics supported the assumptions. Nigeria was the largest outlier, but
+            removing it barely changed R&sup2; or coefficient signs, so it remained in the model.
+          </p>
+          <div class="stat-row">
+            <div class="stat">
+              <b>VIF &lt; 3</b>
+              <span>No harmful multicollinearity</span>
+            </div>
+            <div class="stat">
+              <b>DW &asymp; 2</b>
+              <span>Residuals independent</span>
+            </div>
+            <div class="stat">
+              <b>Nigeria</b>
+              <span>Largest outlier, retained</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="findings-section alt section-pad" aria-labelledby="mediation-title">
+        <div class="findings-copy wide">
+          <p class="source">06 / Mediation and Moderation</p>
+          <h2 id="mediation-title">Nutrition partly mediated GDP; health spending did not moderate it.</h2>
+          <p>
+            GDP's effect partly ran through undernourishment: the GDP coefficient fell when
+            undernourishment entered the model, but remained significant. Health spending did not
+            significantly change the GDP effect. The interaction term produced R&sup2; change = .000
+            and p = .583, so the moderation hypothesis was not supported.
+          </p>
+          <p class="findings-pathway">
+            <span>GDP per capita</span>
+            <b aria-hidden="true">reduces</b>
+            <span>Undernourishment</span>
+            <b aria-hidden="true">which raises</b>
+            <span>Life expectancy</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="findings-section section-pad" aria-labelledby="conclusion-title">
+        <div class="findings-grid">
+          <div class="findings-copy">
+            <p class="source">07 / Conclusion</p>
+            <h2 id="conclusion-title">Income matters, but it is not the whole story.</h2>
+            <p>
+              GDP per capita was clearly associated with longer life expectancy and remained
+              significant after controls. But fertility, nutrition, and public health spending also
+              added information.
+            </p>
+            <p class="findings-pullquote">
+              83% explained variation is not 83% of the causes.
+            </p>
+            <p>
+              The model is strong, but the data are cross-sectional, so it cannot prove causality.
+              One year of data supports association, not proof of cause and effect.
+            </p>
+          </div>
+          <figure class="findings-figure">
+            <img
+              src="assets/images/spss-conclusion.png"
+              alt="SPSS conclusion slide summarizing findings, model strength, extensions, and limitations."
+              width="1500"
+              height="843"
+              loading="lazy"
+            >
+            <figcaption>
+              Conclusions, extensions, and the limitations that keep the claim honest.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="findings-cta section-pad">
+        <p class="source">Full deck</p>
+        <h2>The complete presentation.</h2>
+        <p>
+          Every table, chart, and diagnostic from the study, as presented.
+        </p>
+        <p class="findings-back">
+          <a href="assets/docs/SPSS-Presentation-GDP-LifeExpectancy.pdf">Download the PDF</a>
+          <a href="index.html#now">Back to the portfolio</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>She Makings LLC</strong>
+        <p>New York City · Est. 2021</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p><a href="mailto:siera@plannettgunnett.com">siera@plannettgunnett.com</a></p>
+      </div>
+      <div>
+        <strong>Elsewhere</strong>
+        <p class="footer-links">
+          <a href="https://www.instagram.com/plannettgunnett/">Instagram</a>
+          <a href="https://www.tiktok.com/@plannettgunnett">TikTok</a>
+          <a href="https://substack.com/@plannettgunnett">Substack</a>
+          <a href="https://www.linkedin.com/in/sieragunnett">LinkedIn</a>
+          <a href="https://www.youtube.com/@PlannettGunnett">YouTube</a>
+        </p>
+        <p><a href="https://www.instagram.com/plannettgunnett/">@plannettgunnett</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

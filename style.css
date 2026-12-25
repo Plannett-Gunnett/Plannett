@@ -1,5 +1,5 @@
 /* Plannett Gunnett. Palette and wordmark come from the Brand Identity board. */
-:root{color-scheme:light;--cream:#fef9ee;--blue:#b6d8ff;--pink:#feb7b8;--wine:#6b2138;--orange:#fc4d16;--olive:#d1c360;--ink:#1d1618}
+:root{color-scheme:light;--cream:#f6f4ef;--blue:#adc6f4;--pink:#e6e2d8;--wine:#161616;--orange:#0b4ed0;--olive:#adc6f4;--ink:#161616}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--cream);color:var(--ink);font:500 18px/1.55 Athiti,"Trebuchet MS",sans-serif;overflow-x:clip}
@@ -93,7 +93,7 @@ footer p{font-size:15px}
 .withpic img{aspect-ratio:4/5;object-fit:cover;width:100%}
 .bar{margin-top:20px}.bar span{display:block;margin-bottom:6px}
 .bar i{display:flex;align-items:center;justify-content:flex-end;height:84px;padding-right:16px;background:var(--wine);color:var(--cream);font:600 38px Lora,Georgia,serif}
-.bar .hot{background:var(--orange);color:var(--ink)}
+.bar .hot{background:var(--orange);color:var(--cream)}
 .press p{margin-top:10px}.press span,.vids span{text-decoration:underline;text-underline-offset:.2em}
 .vids{display:grid;grid-template-columns:minmax(0,16fr) minmax(0,16fr) minmax(0,5.06fr);gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,72px)}
 .vids a{text-decoration:none}.vids img{width:100%;margin-bottom:12px}.vids b{display:block;font:600 20px/1.2 Lora,Georgia,serif;margin-bottom:4px}

@@ -1,0 +1,120 @@
+// Movement for both pages. Nothing is hidden in the HTML or CSS, so without this file the pages are simply still.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate || !window.IntersectionObserver) return;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const rise = 'cubic-bezier(.2,.8,.2,1)', pop = 'cubic-bezier(.3,1.5,.5,1)', all = [], scenes = new Map();
+
+  // A piece waits in its starting pose until its scene comes into view, then settles into its normal place.
+  const add = (scene, els, from, { at = 0, gap = 70, dur = 800, ease = rise } = {}) => {
+    if (!scene) return;
+    if (!scenes.has(scene)) scenes.set(scene, []);
+    els.filter(Boolean).forEach((el, i) => {
+      const pose = typeof from === 'function' ? from(i) : from;
+      const a = el.animate([{ ...pose, easing: ease }, {}], { duration: dur, delay: at + i * gap, fill: 'backwards' });
+      a.pause(); all.push(a); scenes.get(scene).push(a);
+    });
+  };
+  const wipe = { clipPath: 'polygon(0 0,0 0,-60% 100%,-60% 100%)' }, full = 'polygon(0 0,160% 0,100% 100%,-60% 100%)';
+  const crayon = (scene, el, at) => {
+    if (!scene || !el) return;
+    if (!scenes.has(scene)) scenes.set(scene, []);
+    const a = el.animate([wipe, { clipPath: full }], { duration: 1100, delay: at, fill: 'backwards', easing: 'steps(14)' });
+    a.pause(); all.push(a); scenes.get(scene).push(a);
+  };
+  const word = i => ({ translate: '0 .7em', rotate: `${i % 2 ? 5 : -5}deg`, opacity: 0 });
+  const stamp = i => ({ scale: '1.7', rotate: `${i % 2 ? 9 : -9}deg`, opacity: 0 });
+  const up = { translate: '0 60px', opacity: 0 };
+
+  // Opening: the wordmark climbs in, the scribble draws itself, then the headline, photo and notes arrive.
+  const mast = $('.mast'), hero = $('.hero');
+  if (mast) {
+    add(mast, $$('.wmk > *', mast), i => ({ translate: `0 ${900 + i * 60}px` }), { gap: 65, dur: 900 });
+    const line = $('.scrib path', mast), box = $('.scrib', mast).getBoundingClientRect();
+    const len = line.getTotalLength() * Math.max(box.width / 400, box.height / 420) * 1.05;
+    add(mast, [line], { strokeDasharray: `${len}px ${len}px`, strokeDashoffset: `${len}px` }, { at: 450, dur: 1500, ease: 'ease-in-out' });
+    const draw = scenes.get(mast).at(-1);
+    draw.effect.setKeyframes([{ strokeDasharray: `${len}px ${len}px`, strokeDashoffset: `${len}px` }, { strokeDasharray: `${len}px ${len}px`, strokeDashoffset: '0px' }]);
+    add(mast, [$('.dot')], { translate: '0 -420%', opacity: 0 }, { at: 900, dur: 700, ease: 'cubic-bezier(.3,1.7,.6,1)' });
+    add(mast, $$('.by span'), { translate: '0 14px', opacity: 0 }, { at: 700, gap: 90 });
+    add(hero, $$('h1 .w', hero), word, { at: 450, gap: 70 });
+    add(hero, $$('.lead,.acts', hero), up, { at: 950, gap: 120 });
+    add(hero, [$('.cutt img')], { translate: '0 100%' }, { at: 500, dur: 1100 });
+    crayon(hero, $('.cutt .cray'), 1000);
+    add(hero, $$('.cutt .note'), stamp, { at: 1450, gap: 160, dur: 500, ease: pop });
+  }
+
+  // Headings: every lettered word is its own piece.
+  $$('main h2').forEach(h => {
+    const w = $$('.w', h), marker = h.classList.contains('mk') || h.closest('#contact');
+    w.length ? add(h, w, marker ? stamp : word, marker ? { gap: 90, dur: 500, ease: pop } : {}) : add(h, [h], up);
+  });
+  $$('.split > div, #ideas .lead, #contact .split > *').forEach(e => add(e, [e], up));
+
+  // Each marker word lands on its line, one after another.
+  $$('.chain p').forEach((p, i) => add(p, [$('.mk .w', p)], () => stamp(i), { at: 250, dur: 480, ease: pop }));
+
+  // The doughnut grows from its centre and the idea travels from outside the limit into the ring.
+  const d = $('#dough');
+  if (d) {
+    const fig = $('figure svg', d);
+    $$('.z', fig).forEach(c => c.style.transformOrigin = '320px 320px');
+    add(d, $$('.z', fig), { scale: '0' }, { gap: 140, dur: 900, ease: 'cubic-bezier(.3,1.25,.5,1)' });
+    add(d, [...$$('g:not(.idea)', fig), ...$$('text', fig)], { opacity: 0 }, { at: 850, gap: 90, dur: 500 });
+    add(d, [$('.idea', fig)], { translate: '0 84px' }, { at: 1500, dur: 900, ease: 'cubic-bezier(.4,1.5,.5,1)' });
+    add(d, $$('.qs > *', d), { translate: '70px 0', opacity: 0 }, { at: 350, gap: 100 });
+  }
+
+  // Panels, tiles and bars.
+  $$('.ny > *').forEach((e, i) => add($('.ny'), $$(':scope > :not(h2):not(video):not(.bars)', e), up, { at: i * 140 }));
+  $$('.bars').forEach(b => add(b, $$('i', b), { clipPath: 'inset(0 100% 0 0)' }, { at: 200, gap: 250, dur: 1100 }));
+  $$('.jobs > *').forEach(t => {
+    add(t, $$('.txt > *', t), up, { gap: 80 });
+    add(t, [$('.cut', t)], { translate: '0 100%' }, { dur: 1100 }); crayon(t, $('.cray', t), 600);
+    add(t, [$('.note', t)], stamp, { at: 400, dur: 500, ease: pop });
+  });
+  $$('.arch > .t:not(.ph)').forEach(t => add(t, [...t.children], { translate: '0 34px', opacity: 0 }, { gap: 80 }));
+  $$('.arch .ph').forEach(t => add(t, [$('img', t)], { scale: '1.25' }, { dur: 1400 }));
+  const how = $('.how ol');
+  if (how) add(how, [...how.children], i => ({ translate: `${-(i + 1) * 100}% 0`, rotate: `${-(i + 1) * 100}deg`, opacity: 0 }), { gap: 60, dur: 1100 });
+  const who = $('.who'); add(who, [$('img', who || document)], { translate: '0 100%' }, { dur: 1100 });
+  if (who) add(who, [$('.note', who)], stamp, { at: 900, dur: 500, ease: pop });
+  $$('.cols').forEach(c => add(c, [...c.children], up, { gap: 110 }));
+  $$('.coef').forEach(c => add(c, [...c.children], { translate: '50px 0', opacity: 0 }, { gap: 110 }));
+  const contact = $('#contact'); crayon(contact && $('h2', contact), contact && $('.cray', contact), 350);
+  const foot = $('footer.ink > svg'); if (foot) add(foot, [...foot.children], i => ({ translate: `0 ${900 + i * 60}px` }), { gap: 65, dur: 900 });
+
+  const play = s => { (scenes.get(s) || []).forEach(a => a.play()); scenes.delete(s); };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    // Anything already scrolled past plays too, so jumping down the page never leaves a gap.
+    if (e.isIntersecting || e.boundingClientRect.top < 0) { io.unobserve(e.target); play(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  [...scenes.keys()].forEach(s => s === mast || s === hero ? play(s) : io.observe(s));
+  document.addEventListener('focusin', e => { for (const s of [...scenes.keys()]) if (s.contains(e.target)) play(s); });
+  addEventListener('beforeprint', () => all.forEach(a => a.finish()));
+
+  // Scroll: layers of the same picture move at different speeds, so they shift against each other.
+  if (!hero) return;
+  const small = matchMedia('(max-width:760px)'), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const set = (el, p, v) => el && (el.style[p] = v);
+  const scrib = $('.mast .scrib'), dot = $('.dot'), notes = $$('.cutt .note'), lines = $$('.chain p'), chain = $('.chain');
+  const team = $('.jobs > :first-child'), howS = $('.how');
+  if (scrib) scrib.style.transformOrigin = '50% 50%';
+  let y = scrollY, busy = false;
+  const seen = el => { const r = el.getBoundingClientRect(), off = scrollY - y; return r.bottom + off > -200 && r.top + off < innerHeight + 200 ? (r.top + off + r.height / 2 - innerHeight / 2) / innerHeight : null; };
+  const paint = () => {
+    const k = small.matches ? .5 : 1, h = clamp(y, 0, 1500);
+    set(scrib, 'rotate', `${h * .16}deg`); set(dot, 'translate', `${h * .5 * k}px 0`); set(dot, 'rotate', `${h * .6}deg`);
+    set($('.cutt img'), 'translate', `0 ${h * .1 * k}px`); set($('.cutt .cray'), 'translate', `${-h * .05 * k}px ${h * .02 * k}px`); set($('.cutt .cray'), 'rotate', `${-h * .012}deg`);
+    notes.forEach((n, i) => set(n, 'translate', `0 ${-h * (small.matches ? [0, .05, .02] : [.1, .2, .06])[i]}px`));
+    const c = seen(chain); if (c !== null) lines.forEach((l, i) => set(l, 'translate', `${clamp(c * 1.1 - .12 + i * .09, 0, 1) * 46 * k}vw 0`));
+    const t = seen(team); if (t !== null) { set($('.cray', team), 'translate', `0 ${t * 70 * k}px`); set($('.cray', team), 'rotate', `${t * 8}deg`); }
+    const w = seen(howS); if (w !== null) { set($('.who img'), 'translate', `0 ${Math.max(0, w) * 90 * k}px`); set($('.who .note'), 'translate', `0 ${w * -70 * k}px`); }
+    const e = seen(contact); if (e !== null) set($('.cray', contact), 'translate', `${e * -110 * k}px 0`);
+  };
+  const step = () => {
+    y += (scrollY - y) * .16; if (Math.abs(scrollY - y) < .4) y = scrollY;
+    paint(); y === scrollY ? busy = false : requestAnimationFrame(step);
+  };
+  const go = () => { if (!busy) { busy = true; requestAnimationFrame(step); } };
+  addEventListener('scroll', go, { passive: true }); addEventListener('resize', go); paint();
+})();

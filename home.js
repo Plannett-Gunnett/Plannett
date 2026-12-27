@@ -1,9 +1,11 @@
 {
 const d=document.getElementById('dough'),bs=d.querySelectorAll('button');
 bs.forEach(b=>b.addEventListener('click',()=>{d.dataset.q=b.dataset.q;bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}));
-const v=document.querySelector('.vid video'),p=document.getElementById('play');
-p.addEventListener('click',()=>{v.paused?v.play():v.pause()});
-v.addEventListener('play',()=>p.textContent='Pause video');v.addEventListener('pause',()=>p.textContent='Play video');
+// The studio video plays quietly behind its section while it is on screen. Keyboard users can pause it, and reduced motion keeps it still.
+const v=document.querySelector('.film video'),p=document.getElementById('play');let held=matchMedia('(prefers-reduced-motion: reduce)').matches,near=false;
+const run=()=>{held||!near?v.pause():v.play().catch(()=>{});p.textContent=held?'Play background video':'Pause background video'};
+p.addEventListener('click',()=>{held=!held;run()});run();
+if(window.IntersectionObserver)new IntersectionObserver(e=>{near=e.at(-1).isIntersecting;run()},{rootMargin:'200px'}).observe(v);else{near=true;run()}
 const c=document.getElementById('copyBtn');
 c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('siera@plannettgunnett.com');c.textContent='Copied'}catch{c.textContent='Select the address to copy it'}setTimeout(()=>c.textContent='Copy email address',2500)});
 

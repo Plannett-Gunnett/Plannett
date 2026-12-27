@@ -69,7 +69,7 @@
   // Panels, tiles and bars.
   add($('.nyt'), $$('.nyt > p'), up, { gap: 120 });
   // Photos drop onto the page and the receipt prints itself out.
-  $$('.vid, .pol, .qs').forEach((e, i) => add(e, [e], { translate: '0 -70px', rotate: `${i % 2 ? -9 : 9}deg`, opacity: 0 }, { dur: 650, ease: pop }));
+  $$('.pol, .qs').forEach((e, i) => add(e, [e], { translate: '0 -70px', rotate: `${i % 2 ? -9 : 9}deg`, opacity: 0 }, { dur: 650, ease: pop }));
   $$('.res').forEach(e => add($('.slip'), [e], { clipPath: 'inset(0 0 100% 0)', translate: '0 -30px' }, { dur: 1500, ease: 'steps(18)' }));
   $$('.bars').forEach(b => add(b, $$('i', b), { clipPath: 'inset(0 100% 0 0)' }, { at: 200, gap: 250, dur: 1100 }));
   $$('.folder').forEach(t => {

@@ -85,8 +85,8 @@ figure{margin:0}figcaption{margin-top:14px;font-size:16px;max-width:52ch}
 .mail{font:600 clamp(22px,2.5vw,38px)/1.2 Lora,serif;display:block;margin-bottom:20px;overflow-wrap:anywhere}
 footer{padding:clamp(30px,4vw,60px) var(--g)}footer svg{width:100%;fill:var(--pink)}footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;margin-top:24px}
 .soc{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}.soc a{padding:8px 0}
-@media(max-width:1050px){.ny{grid-template-columns:1fr 1fr}.slip{grid-column:1/-1}.cols{grid-template-columns:1fr 1fr}.cols>div:nth-child(3){border-left:0;padding-left:0}}
-@media(max-width:760px){.hero,.split,.dough,.how .wrap,.ny{grid-template-columns:1fr}.hero h1{font-size:7.1vw}h1 .big{font-size:2.05em}h2{font-size:10vw}
+@media(max-width:1050px){.cols{grid-template-columns:1fr 1fr}.cols>div:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:760px){.hero,.split,.dough,.how .wrap{grid-template-columns:1fr}.hero h1{font-size:7.1vw}h1 .big{font-size:2.05em}h2{font-size:10vw}
 .cutt{min-height:128vw}.how h2{font-size:10.2vw}.how li{width:calc(50% - 6px);max-width:165px}.who img{max-height:120vw}.split{align-items:start}#contact h2{font-size:10.5vw}}
 @media(max-width:520px){.cols{grid-template-columns:1fr}.cols>div{border-left:0;padding-left:0;border-bottom:1.5px solid var(--ink);padding-bottom:10px}.qs button{grid-template-columns:1fr;gap:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -154,9 +154,11 @@ body{background-image:var(--grain)}
 .live .card{position:absolute;width:min(400px,29vw);bottom:0;left:0;margin-left:calc(min(400px,29vw)/-2);transform-origin:50% 100%;will-change:transform}
 .live .flap{top:0;bottom:auto;transform-style:preserve-3d;z-index:5}.live .flap i{backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 100%)}.live .flap .fin{transform:rotateX(180deg) scaleY(-1);transform:rotateY(180deg)}.live .flap .fout{display:block;background:#9db9ec}
 .live .flap .seal{display:grid;place-items:center;position:absolute;left:50%;bottom:-30px;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:var(--pink);backface-visibility:hidden;font-size:17px;text-align:center;line-height:1.1;transform:translateZ(1px) rotate(-10deg)}
-/* video as an instant photo, results as a till receipt */
-.photo{display:grid;place-items:center}.vid,.pol{background:var(--white);padding:14px 14px 0;box-shadow:var(--lift)}.vid{width:min(100%,430px);transform:rotate(-2.4deg);position:relative}.vid video{width:100%;aspect-ratio:1/1.05;object-fit:cover;filter:grayscale(1) contrast(1.08);background:var(--ink)}.vid .hand,.pol .hand{padding:12px 4px 14px;font-size:18px;line-height:1.25;margin:0}
-.vid button{position:absolute;left:26px;bottom:66px;min-height:44px;padding:8px 18px;border:0;background:var(--paper);color:var(--ink);font:600 17px Athiti,sans-serif;cursor:pointer}
+/* studio video behind the New York section, results as a till receipt */
+.ny{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--paper);grid-template-columns:1.1fr 1.1fr .9fr;align-items:center;min-height:min(56vw,900px);border-top:0}.nyt h2{color:var(--paper)}.res{color:var(--ink)}
+.film{position:absolute;inset:0;z-index:-1}.film video{width:100%;height:100%;object-fit:cover;object-position:72% 50%;filter:grayscale(1) contrast(1.1)}.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#161616d9 0 30%,#16161699 58%,#16161626 82%)}
+#play{position:absolute;left:var(--g);bottom:18px;z-index:2}#play:not(:focus-visible){width:1px;height:1px;min-height:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+.pol{background:var(--white);padding:14px 14px 0;box-shadow:var(--lift)}.pol .hand{padding:12px 4px 14px;font-size:18px;line-height:1.25;margin:0}
 .slip{display:grid;place-items:center;filter:drop-shadow(0 8px 12px #16161630)}.res{background:var(--white);padding:30px 28px 44px;max-width:440px;transform:rotate(1.2deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
 .res h3{padding-bottom:.6em;border-bottom:2px dashed var(--ink)}.bars{border-bottom:2px dashed var(--ink);padding-bottom:20px}
 .qs{background:var(--white);padding:22px 20px 10px;box-shadow:var(--lift);transform:rotate(.7deg)}.qs button:first-child{border-top:0}.qs button:hover{background:#adc6f44d}.qs [aria-pressed=true]{background:var(--blue)}.dough{align-items:center}
@@ -192,9 +194,12 @@ body{background-image:var(--grain)}
 .mini{position:relative;width:min(100%,560px);aspect-ratio:1.7;background:var(--blue);border:1.5px solid var(--ink);box-shadow:var(--lift);transform:rotate(-2deg);display:grid;place-items:center}.mini>.hand{position:absolute;left:9%;bottom:12%;font-size:clamp(20px,2vw,28px)}.mini .stamped{position:absolute;right:20px;top:18px}
 .direct .mail{margin-top:22px}
 @media(max-width:900px){.desk2{grid-template-columns:1fr}}
-@media(max-width:760px){.post{justify-content:space-between;align-items:center}.by{flex-direction:column;text-align:left}.mast .stamped{zoom:.72}.photo,.slip{padding-block:30px}.folder .in{grid-template-columns:1fr}.tab{left:calc(var(--g) + var(--i)*22vw)}.duo .pol{width:46%;right:0;top:-3%}.letter{transform:none}.mini .stamped{zoom:.7}#contact .cray{height:22%}.letter input{width:100%}}
+@media(max-width:760px){.post{justify-content:space-between;align-items:center}.by{flex-direction:column;text-align:left}.mast .stamped{zoom:.72}.slip{padding-block:0 60px}.film video{object-position:82% 50%}.folder .in{grid-template-columns:1fr}.tab{left:calc(var(--g) + var(--i)*22vw)}.duo .pol{width:46%;right:0;top:-3%}.letter{transform:none}.mini .stamped{zoom:.7}#contact .cray{height:22%}.letter input{width:100%}}
 @media(prefers-reduced-motion:reduce){.p:hover{transform:none}}
 @media print{.live{height:auto}}
 /* fit the headline and both buttons on a laptop screen */
 @media(min-width:761px){.hero h1{font-size:clamp(28px,3.35vw,60px)}h1 .big{font-size:2.15em}.h1t{padding-block:clamp(24px,2.4vw,60px);gap:clamp(18px,1.9vw,34px);justify-content:flex-start}.cutt{min-height:clamp(460px,48vw,860px)}.post{gap:clamp(60px,7.4vw,112px)}}
 @media(min-width:761px) and (max-width:1200px){.mast .stamped{zoom:.74}.by{white-space:nowrap}.post{gap:78px}}
+/* on narrow screens the video sits at the top of the section and fades down into it, so the cards don't cover it */
+@media(max-width:1050px){.ny{grid-template-columns:1fr 1fr}.film{bottom:auto;height:60vw}.film::after{background:linear-gradient(#16161626 30%,#161616 100%)}.nyt{padding-top:44vw;align-self:start}.slip{padding-top:30vw}}
+@media(max-width:760px){.ny{grid-template-columns:1fr}.film{height:112vw}.nyt{padding-top:78vw}.slip{padding-top:0}}

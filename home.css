@@ -124,7 +124,7 @@ body{background-image:var(--grain)}
 /* stamp and postmark */
 .post{display:flex;justify-content:flex-end;align-items:flex-end;gap:clamp(12px,1.6vw,26px)}
 .stamped{position:relative;flex:none;width:112px}.stamp{width:112px;height:140px;background:var(--white);transform:rotate(3deg);-webkit-mask:linear-gradient(#000 0 0) center/calc(100% - 14px) calc(100% - 14px) no-repeat,radial-gradient(circle,#0000 4px,#000 4.6px) -7px -7px/14px 14px;mask:linear-gradient(#000 0 0) center/calc(100% - 14px) calc(100% - 14px) no-repeat,radial-gradient(circle,#0000 4px,#000 4.6px) -7px -7px/14px 14px}
-.stamped{filter:drop-shadow(0 1px 1px #16161640)}.stamp i{position:absolute;inset:11px;background:var(--cobalt);overflow:hidden}.stamp img{position:absolute;width:112%;max-width:none;left:-6%;top:9%}
+.stamped{filter:drop-shadow(0 1px 1px #16161640)}.stamp svg{position:absolute;left:11px;top:11px;width:90px;height:118px}
 .cancel{position:absolute;width:196px;max-width:none;left:-84px;top:44px;transform:rotate(-9deg);overflow:visible}.cancel path,.cancel circle{fill:none;stroke:var(--ink);stroke-width:2;opacity:.85}.cancel text{font:600 11px Athiti,sans-serif;letter-spacing:.08em;text-anchor:middle;fill:var(--ink)}.cancel .yr{font:600 19px Lora,serif;letter-spacing:0}
 /* the envelope */
 .hello{background:var(--bone) linear-gradient(#1616160f 1px,#0000 1px) 0 0/100% 44px;background-image:linear-gradient(#16161612 1px,#0000 1px),linear-gradient(90deg,#16161612 1px,#0000 1px);background-size:44px 44px}

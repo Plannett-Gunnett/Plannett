@@ -45,6 +45,17 @@
     add(hero, $$('.cutt .note'), stamp, { at: 1450, gap: 160, dur: 500, ease: pop });
   }
 
+  // Outlines draw themselves round the cutouts, like someone tracing a photo with a pen.
+  $$('.ol').forEach(o => {
+    const scene = o.closest('.cutt') ? hero : o.closest('.who'), at = scene === hero ? 1500 : 900;
+    add(scene, $$('path', o), { strokeDashoffset: 1 }, { at, gap: 260, dur: 2200, ease: 'cubic-bezier(.5,0,.3,1)' });
+    (scenes.get(scene) || []).slice(-$$('path', o).length).forEach(a => a.effect.setKeyframes([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }]));
+  });
+  // Tiles turn face up in a wave; the photo letters rise out of their bands; the scrawl is stamped on.
+  const tiles = $('.tiles'); if (tiles) [...tiles.children].forEach((t, i) => add(t, [t], { transform: 'rotateY(-100deg)', opacity: 0 }, { at: (i % 4) * 110, dur: 900, ease: pop }));
+  $$('.band svg').forEach(b => add(b.parentNode, [b], { translate: '0 75%' }, { dur: 1300 }));
+  const scrawl = $('.scrawl'); if (scrawl) add(scrawl, $$('.w', scrawl), stamp, { at: 300, gap: 220, dur: 500, ease: pop });
+
   // Headings: every lettered word is its own piece.
   $$('main h2').forEach(h => {
     const w = $$('.w', h), marker = h.classList.contains('mk') || h.closest('#contact');
@@ -119,10 +130,10 @@
   const small = matchMedia('(max-width:760px)'), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const set = (el, p, v) => el && (el.style[p] = v);
   const scrib = $('.mast .scrib'), dot = $('.dot'), notes = $$('.cutt .note'), lines = $$('.chain p'), chain = $('.chain');
-  const team = $('.duo'), howS = $('.how');
+  const bands = $$('.band'), tick = $('.tick'), team = $('.duo'), howS = $('.how');
   if (scrib) scrib.style.transformOrigin = '50% 50%';
   let y = scrollY, busy = false;
-  const seen = el => { const r = el.getBoundingClientRect(), off = scrollY - y; return r.bottom + off > -200 && r.top + off < innerHeight + 200 ? (r.top + off + r.height / 2 - innerHeight / 2) / innerHeight : null; };
+  const seen = el => { if (!el) return null; const r = el.getBoundingClientRect(), off = scrollY - y; return r.bottom + off > -200 && r.top + off < innerHeight + 200 ? (r.top + off + r.height / 2 - innerHeight / 2) / innerHeight : null; };
   const span = (p, a, b) => { const t = clamp((p - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const post = () => {
     if (!fit) return;
@@ -141,12 +152,15 @@
     post();
     const k = small.matches ? .5 : 1, h = clamp(y, 0, 1500);
     set(scrib, 'rotate', `${h * .16}deg`); set(dot, 'translate', `${h * .5 * k}px 0`); set(dot, 'rotate', `${h * .6}deg`);
-    set($('.cutt img'), 'translate', `0 ${h * .1 * k}px`); set($('.cutt .cray'), 'translate', `${-h * .05 * k}px ${h * .02 * k}px`); set($('.cutt .cray'), 'rotate', `${-h * .012}deg`);
+    set($('.cutt img'), 'translate', `0 ${h * .1 * k}px`); set($('.cutt .ol'), 'translate', `${h * .03 * k}px ${h * .06 * k}px`); set($('.cutt .cray'), 'translate', `${-h * .05 * k}px ${h * .02 * k}px`); set($('.cutt .cray'), 'rotate', `${-h * .012}deg`);
     notes.forEach((n, i) => set(n, 'translate', `0 ${-h * (small.matches ? [0, .05, .02] : [.1, .2, .06])[i]}px`));
     set($('.mast .stamped'), 'rotate', `${h * -.02}deg`);
     const c = seen(chain); if (c !== null) lines.forEach((l, i) => set(l, 'translate', `${clamp(c * 1.1 - .12 + i * .09, 0, 1) * 46 * k}vw 0`));
     const t = seen(team); if (t !== null) { set($('.cray', team), 'translate', `0 ${t * 70 * k}px`); set($('.cray', team), 'rotate', `${t * 8}deg`); }
     const w = seen(howS); if (w !== null) { set($('.who img'), 'translate', `0 ${Math.max(0, w) * 90 * k}px`); set($('.who .note'), 'translate', `0 ${w * -70 * k}px`); }
+    bands.forEach((b, i) => { const s = seen(b); if (s !== null) set($('image', b), 'transform', `translateY(${clamp(s, -1, 1) * (i ? -9 : 9)}%)`); });
+    const tk = seen(tick); if (tk !== null) set($('p', tick), 'translate', `${(tk - 1) * 34 * k}vw 0`);
+    const sc = seen(scrawl); if (sc !== null) set(scrawl, 'translate', `${sc * -120 * k}px 0`);
     const e = seen(contact); if (e !== null) set($('.cray', contact), 'translate', `${e * -110 * k}px 0`);
   };
   const step = () => {

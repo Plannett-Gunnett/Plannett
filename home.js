@@ -1,6 +1,8 @@
 {
 const d=document.getElementById('dough'),bs=d.querySelectorAll('button');
 bs.forEach(b=>b.addEventListener('click',()=>{d.dataset.q=b.dataset.q;bs.forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+// Worry tiles turn over to show what I’d do about it.
+document.querySelectorAll('button.tile').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')));
 // The studio video plays quietly behind its section while it is on screen. Keyboard users can pause it, and reduced motion keeps it still.
 const v=document.querySelector('.film video'),p=document.getElementById('play');let held=matchMedia('(prefers-reduced-motion: reduce)').matches,near=false;
 const run=()=>{held||!near?v.pause():v.play().catch(()=>{});p.textContent=held?'Play background video':'Pause background video'};

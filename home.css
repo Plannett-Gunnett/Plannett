@@ -94,7 +94,7 @@ footer{padding:clamp(30px,4vw,60px) var(--g)}footer svg{width:100%;fill:var(--pi
 .how li{width:clamp(118px,9.6vw,152px);padding:10px}
 @media(max-width:760px){.mast{grid-template-columns:1fr;gap:8px}.by{flex-direction:row;font-size:16px;margin:0}.cutt .note svg{display:none}.n1{top:3%}.how li{width:calc(50% - 6px)}}
 /* marks */
-.cray{position:absolute;background:var(--pink);pointer-events:none}.cray.a{-webkit-mask:url(images/crayon-a.webp) center/100% 100% no-repeat;mask:url(images/crayon-a.webp) center/100% 100% no-repeat}.cray.b{-webkit-mask:url(images/crayon-b.webp) center/100% 100% no-repeat;mask:url(images/crayon-b.webp) center/100% 100% no-repeat}
+.cray{position:absolute;background:var(--pink);pointer-events:none}.cray.a{-webkit-mask:url(images/crayon-a-solid.webp) center/100% 100% no-repeat;mask:url(images/crayon-a-solid.webp) center/100% 100% no-repeat}.cray.b{-webkit-mask:url(images/crayon-b-solid.webp) center/100% 100% no-repeat;mask:url(images/crayon-b-solid.webp) center/100% 100% no-repeat}
 .word{position:relative;display:block}.word .wmk{position:relative;z-index:1}.word svg.scrib{inset:-14% auto auto 33%;width:27%;height:150%}.scrib path{stroke-width:6}
 .dot{position:absolute;z-index:1;width:4.2%;aspect-ratio:1.12;right:-5%;bottom:24%;background:var(--sage);border-radius:52% 48% 46% 54%/56% 50% 50% 44%;transform:rotate(-18deg)}
 .mast{position:relative;z-index:1;pointer-events:none}.mast>*{pointer-events:auto}
